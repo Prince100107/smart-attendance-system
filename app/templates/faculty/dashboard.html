@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Faculty Dashboard - Smart Attendance System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Faculty Portal</h2>
+        <p class="text-muted mb-0">Welcome back, {{ faculty.name }}</p>
+    </div>
+    <a href="{{ url_for('faculty.start_session') }}" class="btn btn-primary-custom btn-lg">
+        <i class="bi bi-qr-code-scan me-2"></i> Start Attendance Session
+    </a>
+</div>
+
+<!-- Active Attendance Alert if Any -->
+{% if active_sessions %}
+<div class="alert alert-info border-info d-flex justify-content-between align-items-center mb-4 p-3">
+    <div>
+        <i class="bi bi-broadcast fs-4 me-2"></i>
+        <strong>Session Active:</strong> You have an ongoing attendance session for 
+        <u>{{ active_sessions[0].subject.name }}</u> ({{ active_sessions[0].target_class.name }}).
+    </div>
+    <a href="{{ url_for('faculty.live_session', session_id=active_sessions[0].id) }}" class="btn btn-sm btn-light fw-bold">
+        Open Live View <i class="bi bi-arrow-right"></i>
+    </a>
+</div>
+{% endif %}
+
+<!-- Assigned Courses -->
+<div class="row g-4 mb-4">
+    <div class="col-12">
+        <div class="dash-card">
+            <h5 class="fw-bold mb-3"><i class="bi bi-journal-bookmark me-2 text-info"></i> Your Assigned Subjects & Classes</h5>
+            <div class="table-responsive">
+                <table class="table table-custom">
+                    <thead>
+                        <tr>
+                            <th>Subject Code</th>
+                            <th>Subject Name</th>
+                            <th>Target Class</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for assign in assignments %}
+                        <tr>
+                            <td><span class="badge bg-primary fs-6">{{ assign.subject.code }}</span></td>
+                            <td><strong>{{ assign.subject.name }}</strong></td>
+                            <td>{{ assign.assigned_class.name }} (Section {{ assign.assigned_class.section }})</td>
+                            <td>
+                                <form action="{{ url_for('faculty.start_session') }}" method="POST" class="d-inline">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="assignment_id" value="{{ assign.id }}">
+                                    <button type="submit" class="btn btn-sm btn-outline-info">
+                                        <i class="bi bi-play-circle me-1"></i> Start Attendance
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-3">No subject assignments assigned yet. Please contact Admin.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

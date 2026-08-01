@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Student Portal - Smart Attendance System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Welcome, {{ student.name }}</h2>
+        <p class="text-muted mb-0">Roll Number: <code>{{ student.roll_number }}</code> | Class: {{ student.student_class.name if student.student_class else 'N/A' }}</p>
+    </div>
+    <a href="{{ url_for('student.scan_qr') }}" class="btn btn-primary-custom btn-lg">
+        <i class="bi bi-camera me-2"></i> Scan Attendance QR
+    </a>
+</div>
+
+<!-- Device Lock Status Banner -->
+<div class="dash-card mb-4 border-info">
+    <div class="d-flex align-items-center gap-3">
+        <div class="card-icon bg-info bg-opacity-25 text-info">
+            <i class="bi bi-shield-lock-fill fs-3"></i>
+        </div>
+        <div>
+            <h5 class="fw-bold mb-1 text-info">Device Security Status</h5>
+            <p class="mb-0 text-muted">
+                Your account is <strong>locked to this physical device</strong>.
+                Logout is restricted to protect attendance integrity. If you change your device, contact Admin for unlock.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Row -->
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="dash-card d-flex align-items-center gap-3">
+            <div class="card-icon text-success bg-success bg-opacity-10"><i class="bi bi-check-circle"></i></div>
+            <div>
+                <div class="text-muted small">Total Sessions Marked</div>
+                <div class="stat-number text-success">{{ total_marked }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="dash-card d-flex align-items-center gap-3">
+            <div class="card-icon text-primary bg-primary bg-opacity-10"><i class="bi bi-building"></i></div>
+            <div>
+                <div class="text-muted small">Department</div>
+                <div class="stat-number fs-4 text-light">{{ student.department.name if student.department else 'N/A' }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Attendances -->
+<div class="dash-card">
+    <h5 class="fw-bold mb-3"><i class="bi bi-clock-history me-2 text-info"></i> Your Recent Attendance Activity</h5>
+    <div class="table-responsive">
+        <table class="table table-custom">
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Date & Time</th>
+                    <th>Method</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rec in attendances %}
+                <tr>
+                    <td><strong>{{ rec.session.subject.name }}</strong> ({{ rec.session.subject.code }})</td>
+                    <td>{{ rec.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                    <td><span class="badge bg-info">{{ rec.verification_method }}</span></td>
+                    <td><span class="badge bg-success">PRESENT</span></td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-3">No attendance records found yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

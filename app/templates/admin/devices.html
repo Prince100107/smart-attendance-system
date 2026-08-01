@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Locked Devices - Smart Attendance System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-1">Student Device Locks</h3>
+        <p class="text-muted mb-0">Hardware & Browser Fingerprint Binding Registry</p>
+    </div>
+</div>
+
+<div class="dash-card">
+    <div class="table-responsive">
+        <table class="table table-custom">
+            <thead>
+                <tr>
+                    <th>Roll No</th>
+                    <th>Student Name</th>
+                    <th>Fingerprint Hash</th>
+                    <th>Resolution & Platform</th>
+                    <th>Client IP</th>
+                    <th>Registered At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for dev in devices %}
+                <tr>
+                    <td><code>{{ dev.student.roll_number }}</code></td>
+                    <td><strong>{{ dev.student.name }}</strong></td>
+                    <td><small class="text-info font-monospace">{{ dev.device_fingerprint[:16] }}...</small></td>
+                    <td><small>{{ dev.screen_res }} ({{ dev.platform }})</small></td>
+                    <td><code>{{ dev.ip_address }}</code></td>
+                    <td>{{ dev.registered_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td>
+                        <form action="{{ url_for('admin.reset_device', student_id=dev.student_id) }}" method="POST" onsubmit="return confirm('Reset device lock for this student? They will be allowed to log in from a new device once.');">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Device Lock
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="text-center text-muted py-3">No student devices currently registered or locked.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

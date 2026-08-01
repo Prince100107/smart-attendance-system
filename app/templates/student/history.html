@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}My Attendance Logs - Smart Attendance System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-1">My Attendance History</h3>
+        <p class="text-muted mb-0">Complete verification records for {{ student.name }}</p>
+    </div>
+</div>
+
+<div class="dash-card">
+    <div class="table-responsive">
+        <table class="table table-custom">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Subject Code & Name</th>
+                    <th>Date & Timestamp</th>
+                    <th>Method</th>
+                    <th>IP Address</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rec in attendances %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>
+                        <span class="badge bg-primary me-2">{{ rec.session.subject.code }}</span>
+                        <strong>{{ rec.session.subject.name }}</strong>
+                    </td>
+                    <td>{{ rec.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                    <td><span class="badge bg-info">{{ rec.verification_method }}</span></td>
+                    <td><code>{{ rec.ip_address }}</code></td>
+                    <td><span class="badge bg-success">PRESENT</span></td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-3">No attendance records registered yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Device Access Blocked - Smart Attendance System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center mt-5">
+    <div class="col-md-6 text-center">
+        <div class="dash-card p-5 border-danger">
+            <div class="text-danger mb-4">
+                <i class="bi bi-shield-x" style="font-size: 5rem;"></i>
+            </div>
+            <h2 class="fw-bold text-danger mb-3">Device Lock Violation</h2>
+            
+            <div class="alert alert-danger p-4 mb-4 fs-5">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                {{ message|default("This account is already registered on another device. Please contact Admin.") }}
+            </div>
+
+            <p class="text-muted mb-4">
+                For security reasons, student accounts are bound to a single physical device upon first login.
+                You cannot log in from a second phone, tablet, or browser.
+            </p>
+
+            <div class="d-flex justify-content-center gap-3">
+                <a href="{{ url_for('auth.login') }}" class="btn btn-outline-light px-4 py-2">
+                    <i class="bi bi-arrow-left me-1"></i> Back to Login
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

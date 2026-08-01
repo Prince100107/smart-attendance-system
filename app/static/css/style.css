@@ -1,0 +1,272 @@
+/* Premium Dark Theme CSS System for Smart Attendance System */
+
+:root {
+  --bg-main: #0B0F19;
+  --bg-card: #151C2C;
+  --bg-card-hover: #1E293D;
+  --bg-sidebar: #0F172A;
+  --border-color: #26334D;
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  --primary-accent: #00F2FE;
+  --primary-gradient: linear-gradient(135deg, #00F2FE 0%, #4FACFE 100%);
+  --success-color: #10B981;
+  --warning-color: #F59E0B;
+  --danger-color: #EF4444;
+  --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism & Navbar */
+.navbar-custom {
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 1030;
+}
+
+.brand-text {
+  font-weight: 700;
+  font-size: 1.15rem;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* App Shell Layout */
+.app-container {
+  display: flex;
+  min-height: calc(100vh - 65px);
+  width: 100%;
+}
+
+/* Desktop Sidebar */
+.sidebar {
+  width: 260px;
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  padding: 1.5rem 1rem;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.sidebar-nav .nav-link {
+  color: var(--text-muted);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.2s ease-in-out;
+}
+
+.sidebar-nav .nav-link:hover,
+.sidebar-nav .nav-link.active {
+  color: var(--text-main);
+  background: rgba(0, 242, 254, 0.12);
+  border-left: 4px solid var(--primary-accent);
+}
+
+.main-content {
+  flex-grow: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  width: 100%;
+}
+
+/* Responsive Cards & Icons */
+.dash-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  word-wrap: break-word;
+  overflow: hidden;
+}
+
+.dash-card:hover {
+  border-color: rgba(0, 242, 254, 0.3);
+}
+
+.card-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  background: rgba(0, 242, 254, 0.1);
+  color: var(--primary-accent);
+  flex-shrink: 0;
+}
+
+.stat-number {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+/* Dark Data Tables */
+.table-custom {
+  color: var(--text-main);
+  background: var(--bg-card);
+  border-radius: 12px;
+  margin-bottom: 0;
+  width: 100%;
+}
+
+.table-custom th {
+  background-color: #1E293B;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.table-custom td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+
+.table-custom tr:hover {
+  background-color: var(--bg-card-hover);
+}
+
+/* Forms & Controls */
+.form-control, .form-select {
+  background-color: #0F172A;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+}
+
+.form-control:focus, .form-select:focus {
+  background-color: #0F172A;
+  border-color: var(--primary-accent);
+  color: var(--text-main);
+  box-shadow: 0 0 0 0.25rem rgba(0, 242, 254, 0.2);
+}
+
+/* Buttons */
+.btn-primary-custom {
+  background: var(--primary-gradient);
+  border: none;
+  color: #0F172A;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 0.65rem 1.25rem;
+  transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+.btn-primary-custom:hover {
+  opacity: 0.9;
+  color: #0F172A;
+}
+
+/* QR Code Container */
+.qr-box {
+  background: #FFFFFF;
+  padding: 1rem;
+  border-radius: 16px;
+  display: inline-block;
+  box-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
+  max-width: 100%;
+}
+
+.timer-badge {
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--warning-color);
+  border: 1px solid var(--warning-color);
+}
+
+/* ========================================================= */
+/* MOBILE & TABLET RESPONSIVE SYSTEM (Portrait & Landscape) */
+/* ========================================================= */
+
+@media (max-width: 991.98px) {
+  .app-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.75rem 1rem;
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .sidebar-nav .nav-link {
+    margin-bottom: 0;
+    padding: 0.65rem 0.85rem;
+  }
+
+  .main-content {
+    padding: 1rem 0.75rem;
+  }
+
+  .brand-text {
+    font-size: 1rem;
+  }
+
+  .dash-card {
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .stat-number {
+    font-size: 1.5rem;
+  }
+
+  /* Full Width Buttons on Mobile */
+  .btn-mobile-full {
+    width: 100% !important;
+    margin-top: 0.5rem;
+  }
+
+  .mobile-stack {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.75rem !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .main-content {
+    padding: 0.75rem 0.5rem;
+  }
+  
+  .table-responsive {
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+  }
+}

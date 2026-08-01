@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Departments - Smart Attendance System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold mb-0">Department Management</h3>
+    <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#addDeptModal">
+        <i class="bi bi-plus-lg me-1"></i> Add Department
+    </button>
+</div>
+
+<div class="dash-card">
+    <div class="table-responsive">
+        <table class="table table-custom">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Dept Code</th>
+                    <th>Department Name</th>
+                    <th>Created At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for dept in departments %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td><span class="badge bg-info">{{ dept.code }}</span></td>
+                    <td><strong>{{ dept.name }}</strong></td>
+                    <td>{{ dept.created_at.strftime('%Y-%m-%d') }}</td>
+                    <td>
+                        <form action="{{ url_for('admin.delete_department', dept_id=dept.id) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete department?');">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                <i class="bi bi-trash"></i> Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-3">No departments created yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="addDeptModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content bg-dark text-light border-secondary">
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title">Add New Department</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="{{ url_for('admin.departments') }}" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Department Code</label>
+                        <input type="text" name="code" class="form-control" placeholder="e.g. CSE" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Department Name</label>
+                        <input type="text" name="name" class="form-control" placeholder="e.g. Computer Science & Engineering" required>
+                    </div>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary-custom">Save Department</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

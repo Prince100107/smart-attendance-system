@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Live QR Session - Smart Attendance System{% endblock %}
+
+{% block content %}
+<div id="live-session-container" data-session-id="{{ session.id }}" data-remaining-sec="{{ remaining_sec }}">
+    
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <span class="badge bg-danger mb-2"><i class="bi bi-broadcast me-1"></i> LIVE SESSION</span>
+            <h2 class="fw-bold mb-0">{{ session.subject.name }} ({{ session.subject.code }})</h2>
+            <p class="text-muted">Target Class: {{ session.target_class.name }} (Section {{ session.target_class.section }})</p>
+        </div>
+        
+        <form action="{{ url_for('faculty.end_session', session_id=session.id) }}" method="POST" onsubmit="return confirm('End this attendance session?');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-danger btn-lg px-4">
+                <i class="bi bi-stop-circle me-2"></i> End Attendance Session
+            </button>
+        </form>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <!-- QR Code & Countdown Column -->
+        <div class="col-md-5 text-center">
+            <div class="dash-card p-4">
+                <h5 class="fw-bold mb-3 text-info">Dynamic Attendance QR Code</h5>
+                <p class="text-muted small mb-3">Scan with Student Phone Camera to mark attendance</p>
+
+                <div class="qr-box mb-3">
+                    <img id="qr-image" src="data:image/png;base64,{{ qr_img_b64 }}" alt="Attendance QR Code" class="img-fluid" style="width: 250px; height: 250px;">
+                </div>
+
+                <div class="d-flex justify-content-center align-items-center gap-2">
+                    <span class="text-muted">QR refreshes in:</span>
+                    <span id="countdown-timer" class="timer-badge">{{ remaining_sec }}s</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Attendance Feed Column -->
+        <div class="col-md-7">
+            <div class="dash-card h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-person-check me-2 text-success"></i> Live Attendance Feed</h5>
+                    <span class="badge bg-success fs-6 px-3 py-2">
+                        Present: <span id="present-count">{{ attendances|length }}</span>
+                    </span>
+                </div>
+
+                <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                    <table class="table table-custom">
+                        <thead>
+                            <tr>
+                                <th>Status</th>
+                                <th>Roll Number</th>
+                                <th>Student Name</th>
+                                <th>Time</th>
+                                <th>Verification</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendance-table-body">
+                            {% for rec in attendances %}
+                            <tr>
+                                <td><span class="badge bg-success">PRESENT</span></td>
+                                <td><strong>{{ rec.student.roll_number }}</strong></td>
+                                <td>{{ rec.student.name }}</td>
+                                <td>{{ rec.timestamp.strftime('%H:%M:%S') }}</td>
+                                <td><span class="badge bg-info">{{ rec.verification_method }}</span></td>
+                            </tr>
+                            {% else %}
+                            <tr id="empty-row">
+                                <td colspan="5" class="text-center text-muted py-4">Waiting for students to scan QR code...</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/live_attendance.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Start Session - Smart Attendance System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="dash-card p-4">
+            <h3 class="fw-bold mb-3"><i class="bi bi-qr-code-scan me-2 text-info"></i> Start Attendance Session</h3>
+            <p class="text-muted">Select an assigned subject and class to generate a dynamic live QR Code for student attendance.</p>
+            
+            <form action="{{ url_for('faculty.start_session') }}" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="mb-4">
+                    <label class="form-label font-semibold">Select Assigned Subject & Class</label>
+                    <select name="assignment_id" class="form-select form-select-lg" required>
+                        <option value="">-- Choose Subject & Class --</option>
+                        {% for assign in assignments %}
+                        <option value="{{ assign.id }}">
+                            {{ assign.subject.code }} - {{ assign.subject.name }} (Class: {{ assign.assigned_class.name }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary-custom btn-lg">
+                        <i class="bi bi-broadcast me-2"></i> Launch Dynamic QR Session
+                    </button>
+                    <a href="{{ url_for('faculty.dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

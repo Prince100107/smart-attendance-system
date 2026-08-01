@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Faculty Reports - Smart Attendance System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-1">Session Attendance Reports</h3>
+        <p class="text-muted mb-0">Download class sheets in Excel or PDF format</p>
+    </div>
+</div>
+
+<div class="dash-card">
+    <div class="table-responsive">
+        <table class="table table-custom">
+            <thead>
+                <tr>
+                    <th>Date & Time</th>
+                    <th>Subject</th>
+                    <th>Class</th>
+                    <th>Status</th>
+                    <th>Total Present</th>
+                    <th>Export Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sess in sessions %}
+                <tr>
+                    <td>{{ sess.start_time.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td><span class="badge bg-primary">{{ sess.subject.code }}</span> {{ sess.subject.name }}</td>
+                    <td>{{ sess.target_class.name }}</td>
+                    <td>
+                        {% if sess.status == 'active' %}
+                            <span class="badge bg-danger">LIVE NOW</span>
+                        {% else %}
+                            <span class="badge bg-secondary">COMPLETED</span>
+                        {% endif %}
+                    </td>
+                    <td><strong>{{ sess.attendances|length }}</strong> Students</td>
+                    <td>
+                        <div class="d-flex gap-2">
+                            <a href="{{ url_for('faculty.export_session_report', session_id=sess.id, fmt='excel') }}" class="btn btn-sm btn-success">
+                                <i class="bi bi-file-earmark-excel"></i> Excel
+                            </a>
+                            <a href="{{ url_for('faculty.export_session_report', session_id=sess.id, fmt='pdf') }}" class="btn btn-sm btn-danger">
+                                <i class="bi bi-file-earmark-pdf"></i> PDF
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-3">No past attendance sessions recorded.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
